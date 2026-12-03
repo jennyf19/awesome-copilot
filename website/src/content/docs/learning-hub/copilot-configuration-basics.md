@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-11-24
+lastUpdated: 2026-12-03
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -961,6 +961,22 @@ Turn on the `showTimelineTimestamps` setting to show start times, end times, and
 
 Use the `/index` commands to manage code indexing for the current repository. Managed shared tgrep indexing is enabled by default for eligible repositories, which speeds up code search without any setup.
 
+### Extension Preloading and Approval
+
+Use the repeatable `--extension-preload` flag to load trusted Node.js modules before extensions start in local sessions. When you approve a user-installed extension, you can approve it for all repositories and folders, or only for folders under the current location's parent.
+
+### Blind Model Evaluations
+
+Combine `--blind` with `--model` to hide the selected model in the terminal, which is useful for unbiased model comparisons.
+
+### Session Directory Tool
+
+Enable the **Change session directory** tool in `/settings` to let the agent move the session's tools to another existing directory mid-session without reloading project configuration.
+
+### Resuming Sessions Automatically
+
+In terminals that support the Program Resume Protocol (OSC 7577), saved local sessions resume automatically when the terminal restarts.
+
 ### Disabling Skills
 
 Entries in `disabledSkills`, and the `skills.disable` and `skills.enable` settings, match skill names case-insensitively, just as invoking a skill does.
@@ -991,6 +1007,7 @@ This section collects settings and behaviors that **changed or were renamed** in
 - **Auto allow-all mode requires experimental mode.** The previous `AUTO_APPROVAL` environment variable approach was removed in favor of `/experimental on` (or `--experimental`) plus `/allow-all auto`.
 - **Ctrl+D no longer queues messages.** It now uses its default terminal behavior; use **Ctrl+Q** or **Ctrl+Enter** to queue a message instead.
 - **The CLI's command-line parser was rewritten** (moving off Commander to a Rust-based grammar). As a result, some error and help wording changed, `copilot login --host` now works correctly, and `--max-autopilot-continues` no longer accepts scientific notation as a value.
+- **The classic interactive transcript was removed.** The CLI always uses the concise transcript, even if `CONCISE_TRANSCRIPT` is set to `false`.
 - **Model availability changes over time.** The model picker periodically retires older models; if a model you previously pinned in a custom agent or config disappears from `/model`, switch to a current model or a [family alias](#model-picker) instead.
 
 ## Common Questions
