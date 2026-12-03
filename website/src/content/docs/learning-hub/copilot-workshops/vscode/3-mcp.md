@@ -2,7 +2,7 @@
 title: "Exercise 3 - Testing your feature with the Playwright MCP server"
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-03
+lastUpdated: 2026-12-03
 ---
 
 [← Previous lesson: Agent mode][previous-lesson] · [Next lesson: Custom agents →][next-lesson]

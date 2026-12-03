@@ -3,7 +3,7 @@ title: "Lesson 3 - Publish the project"
 description: "Initialize, commit, and publish the Space Quiz to GitHub, either by prompt or by running the commands yourself."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Turn the experiment into a public GitHub repository. You can ask for this in one prompt, or run the commands yourself. Try both ways once, and you will know exactly what the agent does on your behalf.

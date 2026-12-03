@@ -3,7 +3,7 @@ title: "Lesson 5 - Customize and use a quality-checks skill"
 description: "Explore the existing quality-checks skill, customize its report format, and use it to validate filtering."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 There's more to writing code that just writing code. We've been able to validate the code works manually, and used instructions files to ensure it follows our standards. But how about testing? Linting? All the other parts of continuous integration (CI)?

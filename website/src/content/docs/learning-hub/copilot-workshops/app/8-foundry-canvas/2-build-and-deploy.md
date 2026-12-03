@@ -3,12 +3,12 @@ title: "Build and deploy the agent"
 description: "Scaffold the Backer Concierge in Canvas, inspect it locally, and deploy and retest it in Foundry."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 prev:
-  link: /learning-hub/copilot-workshops/app/8-foundry-canvas/1-project-and-model/
+  link: /copilot-workshops/real-world-development/app/8-foundry-canvas/1-project-and-model/
   label: Prepare project and model
 next:
-  link: /learning-hub/copilot-workshops/app/8-foundry-canvas/3-connect-to-site/
+  link: /copilot-workshops/real-world-development/app/8-foundry-canvas/3-connect-to-site/
   label: Connect the agent to the site
 ---
 

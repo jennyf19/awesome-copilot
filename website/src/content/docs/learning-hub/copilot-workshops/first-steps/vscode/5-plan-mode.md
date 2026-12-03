@@ -3,7 +3,7 @@ title: "Lesson 5 - Plan before you edit"
 description: "Switch Copilot Chat to Plan mode so it researches the workspace and proposes an approach before editing any files."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Plan mode researches the workspace and writes an implementation plan without touching your files.

@@ -3,7 +3,7 @@ title: "Optional: Incorporate Foundry"
 description: "Build a catalog-grounded Backer Concierge with Microsoft Foundry Canvas, with safe stopping points along the way."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 prev: { link: /learning-hub/copilot-workshops/app/10-review/, label: Review and next steps }
 next:
   link: /learning-hub/copilot-workshops/app/8-foundry-canvas/1-project-and-model/

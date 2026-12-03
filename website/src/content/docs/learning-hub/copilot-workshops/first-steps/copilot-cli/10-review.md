@@ -3,7 +3,7 @@ title: "Lesson 10 - Review and next steps"
 description: "Review the Copilot CLI workflow and find resources for continued learning."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 You completed the terminal-first loop: you built the quiz, reviewed diffs, published, ran sessions in parallel, planned before editing, resumed sessions, merged a pull request, and delegated new work without leaving the terminal.

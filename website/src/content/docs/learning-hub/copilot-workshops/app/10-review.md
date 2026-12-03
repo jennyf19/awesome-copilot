@@ -3,7 +3,7 @@ title: "Lesson 10 - Wrap-up and next steps"
 description: "Recap the App workflow, two PR milestones, canvas exercises, and reusable quality practices, then explore further resources."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 You used the GitHub Copilot app across a continuous Tailspin Toys workflow. You:

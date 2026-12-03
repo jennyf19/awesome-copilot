@@ -3,7 +3,7 @@ title: "Lesson 7 - Plan before you edit"
 description: "Use Plan mode on a second issue so the agent researches the project and proposes an approach before it changes any files."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Not every issue should start with edits. Plan mode researches the project, proposes an approach, and waits for your approval before any code changes.

@@ -3,7 +3,7 @@ title: "Lesson 1 - Create the Space Quiz workspace"
 description: "Start a local Interactive session for the Space Quiz in an empty folder."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Create a local workspace for the Space Quiz and configure a session that keeps you in control as the agent begins working.

@@ -3,7 +3,7 @@ title: "Lesson 3 - Inspect context and test"
 description: "Inspect the context attached to a Copilot Chat request, then run a browser-level smoke test before Git writes anything."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Before you publish anything, check what Copilot can see and prove that the quiz works.

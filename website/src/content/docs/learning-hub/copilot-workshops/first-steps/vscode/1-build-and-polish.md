@@ -3,7 +3,7 @@ title: "Lesson 1 - Build in the workspace"
 description: "Build the Space Quiz in VS Code, preview it in the integrated browser, and polish a picked element."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Keep the editor, chat, files, and preview together. You will build the quiz, play it in the integrated browser, then hand a specific element straight to chat for a focused change.

@@ -3,7 +3,7 @@ title: "Lesson 5 - Plan before you edit"
 description: "Switch the second session into plan mode with /plan so the agent proposes an approach before it edits any files."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 You already have a second session running in its own worktree. Do not start with code there. Plan mode researches the project and proposes an approach while leaving your files untouched.

@@ -3,7 +3,7 @@ title: "Lesson 6 - Work with issues and sessions"
 description: "Create a focused backlog, select an issue, implement it in an isolated worktree, and review the diff yourself."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Ask the agent to suggest focused product improvements, turn those ideas into GitHub issues, and implement one issue in an isolated session.

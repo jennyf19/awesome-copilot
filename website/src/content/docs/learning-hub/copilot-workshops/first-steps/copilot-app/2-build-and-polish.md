@@ -3,7 +3,7 @@ title: "Lesson 2 - Build and polish the quiz"
 description: "Build a single-file Space Quiz and refine it with the integrated browser and element picker."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Use one detailed prompt to build the Space Quiz, verify its behavior in the integrated browser, and make a visual refinement with the element picker.

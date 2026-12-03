@@ -3,7 +3,7 @@ title: "Lesson 10 - Continue a session remotely (optional)"
 description: "Use /remote to follow an in-progress app session on the web or in the GitHub Copilot mobile app while it keeps running on your machine."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 This lesson is optional, and worth saving until the local loop feels natural. The `/remote` command keeps the session running locally while making it available on the web and in the GitHub Copilot mobile app. Your machine needs to stay on while you follow the session from another device.

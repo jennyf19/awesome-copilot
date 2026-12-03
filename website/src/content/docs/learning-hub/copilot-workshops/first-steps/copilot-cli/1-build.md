@@ -3,7 +3,7 @@ title: "Lesson 1 - Build the quiz from the terminal"
 description: "Ask Copilot CLI for the whole Space Quiz in one detailed request, then make one focused refinement."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Ask for the whole project in one detailed request, review what the agent proposes before you approve it, then make one small, scoped change.

@@ -3,7 +3,7 @@ title: "Lesson 10 - Review and next steps"
 description: "Review the VS Code workflow and find resources for continued learning."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 You completed the editor loop: you built in the editor, captured instructions, tested in the integrated browser, planned before editing, merged with GitHub tools, and delegated the next idea to a cloud session.

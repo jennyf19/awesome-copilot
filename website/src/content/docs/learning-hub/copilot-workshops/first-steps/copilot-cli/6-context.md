@@ -3,7 +3,7 @@ title: "Lesson 6 - Know what the agent can see"
 description: "Use /context to inspect what fills the context window, and /clear to start fresh when a conversation drifts."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Terminal commands make context visible and intentional. Knowing what the agent can see helps you understand its results and decide when to start fresh.

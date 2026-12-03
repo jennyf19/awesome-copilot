@@ -56,6 +56,14 @@ const workshopLessonRenames = {
   "7-canvases": "9-canvases",
   "8-review": "10-review",
 };
+const cliLessonRenames = {
+  "2-custom-instructions": "4-custom-instructions",
+  "3-generating-code": "3-agent-modes",
+  "4-mcp": "6-mcp-playwright",
+  "6-custom-agents": "7-qa-agent",
+  "7-slash-commands": "9-cli-power-tools",
+  "8-review": "10-review",
+};
 const workshopRedirects = Object.fromEntries(
   ["", "es-es", "ja-jp", "ko-kr", "pt-br", "zh-cn"].flatMap((locale) => {
     const prefix = `/${locale ? `${locale}/` : ""}learning-hub/copilot-workshops/app/`;
@@ -109,6 +117,12 @@ export default defineConfig({
   integrations: [react(), sitemap(), pagefindResources()],
   redirects: {
     ...workshopRedirects,
+    ...Object.fromEntries(
+      Object.entries(cliLessonRenames).map(([previous, current]) => [
+        `/learning-hub/copilot-workshops/cli/${previous}/`,
+        `/learning-hub/copilot-workshops/cli/${current}/`,
+      ]),
+    ),
     "/samples/": "/learning-hub/cookbook/",
     "/hooks/": "https://github.com/github/awesome-copilot/tree/main/hooks",
     "/workflows/": "https://github.com/github/awesome-copilot/tree/main/workflows",
