@@ -3,7 +3,7 @@ title: "Lesson 9 - Explore and create canvases"
 description: "Use the existing Database Explorer canvas, then create and review a repository-backed triage canvas."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 So far you've directed agents through chat. But a lot of work doesn't live in a conversation — it lives on a board, in a document, or on a checklist. **Canvases** give you and the agent a shared surface for exactly that kind of work, right inside the app. In this lesson you'll first use a canvas included with Tailspin Toys, then create one for the backlog you've been working through.

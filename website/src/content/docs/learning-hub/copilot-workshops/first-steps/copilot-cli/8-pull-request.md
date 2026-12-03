@@ -3,7 +3,7 @@ title: "Lesson 8 - Create, review, and merge from the CLI"
 description: "Inspect the final diff, create a pull request with /pr create, address feedback, and merge with /pr agentmerge."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Finish the development loop without switching to a desktop UI.

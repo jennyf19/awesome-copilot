@@ -3,7 +3,7 @@ title: "Lesson 6 - Give Copilot GitHub-aware tools"
 description: "Enable and review the GitHub MCP server in VS Code before asking Copilot to work with issues and pull requests."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Enable the GitHub MCP server *before* you ask Copilot to create issues or work with pull requests. With these tools, Copilot can read and write GitHub data directly from chat.

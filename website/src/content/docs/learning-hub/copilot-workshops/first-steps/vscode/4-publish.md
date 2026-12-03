@@ -3,7 +3,7 @@ title: "Lesson 4 - Publish the project"
 description: "Initialize, commit, and publish the Space Quiz entirely through the built-in Source Control integration in VS Code."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Publish the tested quiz to GitHub entirely through the built-in Git integration, and let Copilot draft the commit message from what actually changed.

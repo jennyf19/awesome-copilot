@@ -3,7 +3,7 @@ title: "Lesson 9 - Hand the next idea to a cloud session"
 description: "Switch the Copilot Chat harness from Local to Cloud and delegate a self-contained feature that arrives as a pull request."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 You have done the whole loop locally, so you now know what good output looks like. That is the right moment to let something run without you. Copilot Chat can switch the harness it runs on from your machine to GitHub.

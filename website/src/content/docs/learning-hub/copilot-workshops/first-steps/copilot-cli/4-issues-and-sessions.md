@@ -3,7 +3,7 @@ title: "Lesson 4 - Work on issues in parallel"
 description: "Create a backlog, add an issue to the chat from the side panel, review changes with /diff, and start a second session in its own worktree."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Keep the backlog and the implementation loop in the terminal, and open separate sessions for independent work.

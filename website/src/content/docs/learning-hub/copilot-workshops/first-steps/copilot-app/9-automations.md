@@ -3,7 +3,7 @@ title: "Lesson 9 - Automate issue triage"
 description: "Create and run a weekly automation that summarizes recent open issues."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Use an automation to turn a recurring issue-triage task into a scheduled agent workflow.

@@ -3,7 +3,7 @@ title: "Lesson 9 - Delegate work once you trust the loop"
 description: "Hand a new Space Quiz feature to /delegate, keep working while it runs, and follow a cloud session from the CLI."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 You have shipped a feature. Now that you know what good output looks like, a whole new idea is worth running beside you rather than in front of you. In this lesson, you delegate a **shareable mission report** that turns a finished run into a card the player can post.

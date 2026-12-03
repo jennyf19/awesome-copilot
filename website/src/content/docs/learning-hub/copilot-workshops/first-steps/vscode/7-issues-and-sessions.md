@@ -3,7 +3,7 @@ title: "Lesson 7 - Plan and implement issues"
 description: "Use GitHub tools to create issues from Copilot Chat, then implement one in a new chat session."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 With GitHub MCP enabled, Copilot can create and read issues directly from chat.

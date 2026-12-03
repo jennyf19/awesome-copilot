@@ -3,7 +3,7 @@ title: "Lesson 7 - Create and use a QA agent"
 description: "Create a requirements-first QA profile that combines test coverage, the quality-checks skill, and direct browser evidence."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 You've used the `quality-checks` skill to run automated checks and Playwright MCP to observe the filtering experience in a browser. Now you'll bring those capabilities together in a custom agent with a clearly defined QA process.

@@ -1,8 +1,8 @@
 ---
-title: "Real-World Development with GitHub Copilot in Visual Studio Code"
+title: "Visual Studio Code"
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-08
+lastUpdated: 2026-12-03
 ---
 
 **[GitHub Copilot Chat](https://code.visualstudio.com/docs/copilot/chat/copilot-chat)** in VS Code brings GitHub Copilot into the code editor you already use. Working in Visual Studio Code (and GitHub Codespaces), you'll drive Copilot Chat in agent mode, connect external tools through MCP, and rely on custom agents — all without leaving your IDE, where Copilot has full view of your files, terminal, and problems.
@@ -20,6 +20,7 @@ You'll start by adding custom instructions and watching Copilot follow them, the
 | [4. Custom Agents][ex4] | Specialized Agents | Review and use custom agents |
 | [5. Managing Agents][ex5] | Monitoring | Monitor and steer agent sessions |
 | [6. Iterating][ex6] | Review | Review Copilot's work locally and choose next steps |
+| [Optional: Incorporate Foundry][foundry-toolkit] | AI agents | Prepare a model, deploy an agent, and connect it to the site in three modules with VS Code and Foundry Toolkit |
 
 ## Prerequisites
 
@@ -43,3 +44,4 @@ Before attending this workshop, please ensure you have:
 [ex4]: /learning-hub/copilot-workshops/vscode/4-custom-agents/
 [ex5]: /learning-hub/copilot-workshops/vscode/5-managing-agents/
 [ex6]: /learning-hub/copilot-workshops/vscode/6-iterating/
+[foundry-toolkit]: https://github.com/github-samples/copilot-workshops/tree/main/docs/real-world-development/vscode/7-foundry-toolkit

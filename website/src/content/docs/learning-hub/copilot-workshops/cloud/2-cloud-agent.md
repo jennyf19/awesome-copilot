@@ -2,7 +2,7 @@
 title: "Exercise 2 - GitHub Copilot cloud agent"
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-03
+lastUpdated: 2026-12-03
 ---
 
 | [← Previous lesson: Custom instructions][previous-lesson] |

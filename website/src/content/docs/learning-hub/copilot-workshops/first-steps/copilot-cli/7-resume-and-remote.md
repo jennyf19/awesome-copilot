@@ -3,7 +3,7 @@ title: "Lesson 7 - Resume and go remote"
 description: "Leave a Copilot CLI session and come back to it later with copilot --resume or /resume, and optionally follow it from another device with /remote."
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-05
+lastUpdated: 2026-12-03
 ---
 
 Sessions can be paused without losing their conversation or workspace context. Leave a session, return to it later, and optionally make it available from another device.

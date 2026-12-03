@@ -2,7 +2,7 @@
 title: "Exercise 3 - Custom agents"
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-03
+lastUpdated: 2026-12-03
 ---
 
 ## What are custom agents?

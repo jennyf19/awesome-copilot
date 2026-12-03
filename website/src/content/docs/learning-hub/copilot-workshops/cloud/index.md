@@ -1,8 +1,8 @@
 ---
-title: "Real-World Development with GitHub Copilot cloud agent"
+title: "GitHub Copilot cloud agent"
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-10-08
+lastUpdated: 2026-12-03
 ---
 
 **[GitHub Copilot cloud agent](https://docs.github.com/copilot/concepts/agents/cloud-agent/about-cloud-agent)** lets GitHub Copilot work asynchronously in the cloud. You assign work on GitHub, and the cloud agent picks it up in the background — exploring the repository, making changes, and opening a pull request — while you stay free to do other things.
@@ -31,7 +31,6 @@ Before attending this workshop, please ensure you have:
 > No paid plan? Verified students can get GitHub Copilot for free through [GitHub Education][callout-student-plan-education]. The **Copilot Student** plan includes the agent, MCP, code review, and Copilot CLI features this workshop uses — so you can complete every harness with it.
 
 [callout-student-plan-education]: https://github.com/education/students
-
 > [!NOTE]
 > Cloud agent is available on **Copilot Student, Pro, Pro+, Business, and Enterprise** — every plan except Copilot Free. On Copilot Business or Enterprise, an administrator must enable it for your organization.
 
