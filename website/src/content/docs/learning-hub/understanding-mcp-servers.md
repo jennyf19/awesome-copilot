@@ -201,6 +201,10 @@ Pagination support means these RPCs work reliably even when a server exposes a l
 
 > **Security tip**: Use `${input:variableName}` for sensitive values. VS Code will prompt for these at runtime rather than storing them in the file.
 
+### Workspace-Independent Servers
+
+Set `"workspaceIndependent": true` on a local MCP server in your config to mark it as not depending on the current workspace. Tools from eligible local servers then become available faster when you move between workspaces.
+
 ### Authentication
 
 Some MCP servers require authentication to connect to protected resources. GitHub Copilot CLI supports several authentication approaches:
