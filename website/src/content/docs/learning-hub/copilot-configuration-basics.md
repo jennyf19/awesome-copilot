@@ -943,6 +943,12 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
 
+### Skill Budget, Programmatic Tool Calling, and Telemetry Rollover
+
+- **Skill prompt budget**: Copilot CLI warns when skill information is shortened or omitted because it exceeds the prompt budget. Set `SKILL_CHAR_BUDGET` to adjust the limit, and list skills you don't need in `disabledSkills` so they are left out of the budget and skill list.
+- **Programmatic tool calling**: Opt in from `/settings`. It is off by default and takes effect after you restart Copilot CLI.
+- **OpenTelemetry file exports**: Set `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` to opt in to size-based rollover of local telemetry exports. Archives are never deleted automatically.
+
 ### Memory and Session Import
 
 Session and memory import commands accept the semantic JSONL interchange format, making it possible to bring saved session history or memory entries into Copilot CLI from an external export rather than starting from scratch.
