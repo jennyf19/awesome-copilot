@@ -939,6 +939,14 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
 
+### Per-Platform Sandbox Filesystem Rules
+
+Set sandbox filesystem rules separately for Windows, Linux, and macOS with `sandbox.userPolicy.filesystem.platforms` in your CLI settings, so one shared settings file can carry different paths per operating system. In `/sandbox`, you can view and edit rules for a single OS or for all operating systems without changing rules for other targets.
+
+### Voice Dictation Language
+
+Voice dictation can answer free-text prompts when Copilot asks a question. Set `voice.language` to tell dictation which language to expect instead of relying on automatic detection.
+
 ### Assisted Permissions Guidance
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
