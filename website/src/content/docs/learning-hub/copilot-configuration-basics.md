@@ -438,6 +438,8 @@ If the CLI is interrupted unexpectedly — a crash or a machine restart — star
 
 Use `copilot login --with-token` to read an authentication token from stdin instead of going through the interactive browser or device-code flow — useful for scripted or containerized setups where a token is already available in the environment.
 
+Use `copilot sessions list` to list local or remote sessions without opening the interactive CLI; add `--json` for script-friendly output.
+
 In addition to the main config file, GitHub Copilot CLI reads two optional per-project files for repository-specific overrides:
 
 - `.claude/settings.json` — committed project settings
