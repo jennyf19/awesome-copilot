@@ -201,6 +201,10 @@ Pagination support means these RPCs work reliably even when a server exposes a l
 
 > **Security tip**: Use `${input:variableName}` for sensitive values. VS Code will prompt for these at runtime rather than storing them in the file.
 
+### Workspace-Independent Servers
+
+Set `"workspaceIndependent": true` on a local MCP server in your config to mark it as not depending on the current workspace. Tools from eligible local servers then become available faster when you move between workspaces.
+
 ### Authentication
 
 Some MCP servers require authentication to connect to protected resources. GitHub Copilot CLI supports several authentication approaches:
@@ -318,6 +322,8 @@ For example, a PostgreSQL server that can't connect because `DATABASE_URL` is no
 ```
 
 You can also open the `/mcp` manager while the agent is working to toggle servers on or off mid-turn. Add, edit, delete, and re-auth actions wait until the turn finishes, but enabling or disabling a server takes effect immediately.
+
+**Connector documentation**: In `/config mcp`, press `i` on a Connector to view its documentation and upstream MCP endpoints when available. If a plugin's MCP config is invalid, Copilot warns you in sessions, prompt mode, and `copilot mcp list` instead of silently dropping its servers. MCP servers from repository plugins and project agents cannot read your stored MCP secrets; user-configured servers keep access.
 
 **Toggling servers on and off**: From the `/mcp` list view, you can **enable or disable individual MCP servers** without editing your config file. Select a server in the list and toggle it — disabled servers won't start in future sessions and their tools won't be available to agents. This is useful for temporarily disabling a server that's causing slowdowns or errors without removing it from your configuration entirely.
 

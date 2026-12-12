@@ -438,6 +438,8 @@ If the CLI is interrupted unexpectedly — a crash or a machine restart — star
 
 Use `copilot login --with-token` to read an authentication token from stdin instead of going through the interactive browser or device-code flow — useful for scripted or containerized setups where a token is already available in the environment.
 
+Use `copilot sessions list` to list local or remote sessions without opening the interactive CLI; add `--json` for script-friendly output.
+
 In addition to the main config file, GitHub Copilot CLI reads two optional per-project files for repository-specific overrides:
 
 - `.claude/settings.json` — committed project settings
@@ -939,9 +941,23 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
 
+### Per-Platform Sandbox Filesystem Rules
+
+Set sandbox filesystem rules separately for Windows, Linux, and macOS with `sandbox.userPolicy.filesystem.platforms` in your CLI settings, so one shared settings file can carry different paths per operating system. In `/sandbox`, you can view and edit rules for a single OS or for all operating systems without changing rules for other targets.
+
+### Voice Dictation Language
+
+Voice dictation can answer free-text prompts when Copilot asks a question. Set `voice.language` to tell dictation which language to expect instead of relying on automatic detection.
+
 ### Assisted Permissions Guidance
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
+
+### Skill Budget, Programmatic Tool Calling, and Telemetry Rollover
+
+- **Skill prompt budget**: Copilot CLI warns when skill information is shortened or omitted because it exceeds the prompt budget. Set `SKILL_CHAR_BUDGET` to adjust the limit, and list skills you don't need in `disabledSkills` so they are left out of the budget and skill list.
+- **Programmatic tool calling**: Opt in from `/settings`. It is off by default and takes effect after you restart Copilot CLI.
+- **OpenTelemetry file exports**: Set `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` to opt in to size-based rollover of local telemetry exports. Archives are never deleted automatically.
 
 ### Memory and Session Import
 
