@@ -949,6 +949,10 @@ Set sandbox filesystem rules separately for Windows, Linux, and macOS with `sand
 
 Voice dictation can answer free-text prompts when Copilot asks a question. Set `voice.language` to tell dictation which language to expect instead of relying on automatic detection.
 
+### macOS Sandbox Mach Service Rules
+
+On macOS, sandbox settings let you allow Mach service lookups by prefix and global Mach service registration by name or prefix. In `/sandbox`, a user-level filesystem rule with a native absolute path applies only to the operating system running Copilot by default, and `/sandbox policy` shows the OS, configured rules by OS, and locked managed rules separately.
+
 ### Assisted Permissions Guidance
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
