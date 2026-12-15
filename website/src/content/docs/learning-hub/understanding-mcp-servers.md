@@ -201,6 +201,10 @@ Pagination support means these RPCs work reliably even when a server exposes a l
 
 > **Security tip**: Use `${input:variableName}` for sensitive values. VS Code will prompt for these at runtime rather than storing them in the file.
 
+### Workspace-Independent Servers
+
+Set `"workspaceIndependent": true` on a local MCP server in your config to mark it as not depending on the current workspace. Tools from eligible local servers then become available faster when you move between workspaces.
+
 ### Authentication
 
 Some MCP servers require authentication to connect to protected resources. GitHub Copilot CLI supports several authentication approaches:
@@ -210,6 +214,8 @@ Some MCP servers require authentication to connect to protected resources. GitHu
 - **Device code flow (RFC 8628)**: When the CLI runs in a **headless or CI environment** where a browser redirect is not possible, it automatically falls back to the device code flow. You'll see a URL and a code to enter on another device to complete authentication.
 - **`/mcp auth`**: If a token expires or you need to switch accounts, run `/mcp auth` inside a session. This opens the re-authentication UI for any OAuth-enabled MCP server and supports account switching. You can re-authenticate without restarting the session.
 - **Microsoft Entra ID (Azure AD)**: MCP servers that authenticate via Microsoft Entra ID are fully supported. Once you complete the initial login, the CLI caches the authentication and **will not show the consent screen on subsequent connections** — you authenticate once per session rather than every time the server reconnects.
+- **`oauthScopes` without a client ID**: For remote MCP servers, set `oauthScopes` on its own; you no longer need to also specify an `oauthClientId`.
+- **Stored MCP secrets**: MCP servers that come from repository plugins or project agents cannot read your stored MCP secrets. Servers you configure yourself keep access.
 - **API keys via environment variables**: Pass secrets through the `env` field in the MCP server configuration (see examples above). Never hardcode credentials in `.mcp.json`.
 - **`${input:variableName}` prompts**: VS Code will prompt for these values at runtime, keeping secrets out of committed files.
 
@@ -318,6 +324,8 @@ For example, a PostgreSQL server that can't connect because `DATABASE_URL` is no
 ```
 
 You can also open the `/mcp` manager while the agent is working to toggle servers on or off mid-turn. Add, edit, delete, and re-auth actions wait until the turn finishes, but enabling or disabling a server takes effect immediately.
+
+**Connector documentation**: In `/config mcp`, press `i` on a Connector to view its documentation and upstream MCP endpoints when available. If a plugin's MCP config is invalid, Copilot warns you in sessions, prompt mode, and `copilot mcp list` instead of silently dropping its servers. MCP servers from repository plugins and project agents cannot read your stored MCP secrets; user-configured servers keep access.
 
 **Toggling servers on and off**: From the `/mcp` list view, you can **enable or disable individual MCP servers** without editing your config file. Select a server in the list and toggle it — disabled servers won't start in future sessions and their tools won't be available to agents. This is useful for temporarily disabling a server that's causing slowdowns or errors without removing it from your configuration entirely.
 

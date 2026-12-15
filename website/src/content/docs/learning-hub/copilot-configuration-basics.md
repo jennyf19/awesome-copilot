@@ -438,6 +438,8 @@ If the CLI is interrupted unexpectedly — a crash or a machine restart — star
 
 Use `copilot login --with-token` to read an authentication token from stdin instead of going through the interactive browser or device-code flow — useful for scripted or containerized setups where a token is already available in the environment.
 
+Use `copilot sessions list` to list local or remote sessions without opening the interactive CLI; add `--json` for script-friendly output.
+
 In addition to the main config file, GitHub Copilot CLI reads two optional per-project files for repository-specific overrides:
 
 - `.claude/settings.json` — committed project settings
@@ -455,7 +457,7 @@ The model picker opens in a **full-screen view** with inline reasoning effort ad
 
 **Auto mode and server-side model routing**: When you select **Auto** as your model, the CLI uses server-side model routing for real-time model selection. Instead of locking in a single model at session start, Auto mode evaluates each request and routes it to the most appropriate model dynamically. This means straightforward questions can be handled by a faster model while complex reasoning tasks are automatically escalated — without you needing to switch models manually.
 
-**Model family aliases**: Instead of typing a full model name, you can use short family aliases in the model setting: `opus`, `sonnet`, `haiku` (Anthropic), and `gpt`, `gemini` (Google/OpenAI). The CLI resolves the alias to the latest available model in that family. This is especially useful in scripts or configuration files where you want to track the best model in a family without hardcoding a version string. Current models include **Claude Opus 5** and **Claude Fable 5.1** (Anthropic), **Grok 4.5** and **Grok 4.6** (xAI, with `xhigh` reasoning effort support), **Gemini 3.7 Flash** (Google), and **GPT-6 Astra** (OpenAI). The model picker also periodically retires older models no longer worth recommending, so don't be surprised if a model you previously pinned disappears from the list — check [Compatibility and Migration Notes](#compatibility-and-migration-notes) if that happens.
+**Model family aliases**: Instead of typing a full model name, you can use short family aliases in the model setting: `opus`, `sonnet`, `haiku` (Anthropic), and `gpt`, `gemini` (Google/OpenAI). The CLI resolves the alias to the latest available model in that family. This is especially useful in scripts or configuration files where you want to track the best model in a family without hardcoding a version string. Current models include **Claude Opus 5** and **Claude Fable 5.1** (Anthropic), **Grok 4.5** and **Grok 4.6** (xAI, with `xhigh` reasoning effort support), **Gemini 3.7 Flash** (Google), and **GPT-6 Astra** and **GPT-6.3 Astra** (OpenAI). The model picker also periodically retires older models no longer worth recommending, so don't be surprised if a model you previously pinned disappears from the list — check [Compatibility and Migration Notes](#compatibility-and-migration-notes) if that happens.
 
 **Model fallback lists**: Custom agents can set `model` to a list of several models instead of a single name. Copilot tries each one in order until it finds one available to your account — useful when your preferred model is temporarily rate-limited or not enrolled. Pair this with `model-policy: required` to keep the agent restricted to that list even if you try to switch models mid-session. See [Building Custom Agents](../building-custom-agents/) for the frontmatter syntax.
 
@@ -939,9 +941,35 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
 
+### Per-Platform Sandbox Filesystem Rules
+
+Set sandbox filesystem rules separately for Windows, Linux, and macOS with `sandbox.userPolicy.filesystem.platforms` in your CLI settings, so one shared settings file can carry different paths per operating system. In `/sandbox`, you can view and edit rules for a single OS or for all operating systems without changing rules for other targets.
+
+### Voice Dictation Language
+
+Voice dictation can answer free-text prompts when Copilot asks a question. Set `voice.language` to tell dictation which language to expect instead of relying on automatic detection.
+
+### macOS Sandbox Mach Service Rules
+
+On macOS, sandbox settings let you allow Mach service lookups by prefix and global Mach service registration by name or prefix. In `/sandbox`, a user-level filesystem rule with a native absolute path applies only to the operating system running Copilot by default, and `/sandbox policy` shows the OS, configured rules by OS, and locked managed rules separately.
+
 ### Assisted Permissions Guidance
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
+
+### Skill Budget, Programmatic Tool Calling, and Telemetry Rollover
+
+- **Skill prompt budget**: Copilot CLI warns when skill information is shortened or omitted because it exceeds the prompt budget. Set `SKILL_CHAR_BUDGET` to adjust the limit, and list skills you don't need in `disabledSkills` so they are left out of the budget and skill list.
+- **Programmatic tool calling**: Opt in from `/settings`. It is off by default and takes effect after you restart Copilot CLI.
+- **OpenTelemetry file exports**: Set `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` to opt in to size-based rollover of local telemetry exports. Archives are never deleted automatically.
+
+### Reasoning Summaries
+
+Use the `reasoningSummary` setting to choose how Copilot CLI shows the model's reasoning: automatic, concise, detailed, or none.
+
+### Switching Accounts and Rate Limits
+
+`/user switch` lists only your saved accounts, and you can log out of an unavailable saved account directly from that list without changing which other account is active. When you hit an account-wide request limit, Copilot CLI asks you to wait rather than offering to switch to Auto.
 
 ### Memory and Session Import
 
@@ -962,6 +990,7 @@ This section collects settings and behaviors that **changed or were renamed** in
 - **`worktreeBaseRef` now defaults to `HEAD` for all worktree-creation paths.** The `--worktree` startup flag previously defaulted to branching from the remote default branch instead.
 - **Sandbox local network access is now allowed by default.** Earlier releases blocked localhost and private-network access from sandboxed commands. Current releases allow it, so commands can reach local services; turn off **Allow local network** in `/sandbox` if you want the stricter isolation. Linux sandboxing also requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH`.
 - **`copilot plugins` lost its cross-kind flags.** The `--kind`, `--scope`, `--mcp`, and `--skill` flags were removed; `copilot plugins list` is now an alias of `copilot plugin list` and reports only plugins. Scripts using `copilot plugins install --skill [--scope project]` should switch to `copilot skill add [--project]`, and scripts reading `.plugins` from `copilot plugins list --json` should expect a flat array instead of the previous `{ plugins, errors }` object.
+- **Sandboxed shells always isolate `GH_CONFIG_DIR`.** If you relied on a readable GitHub CLI config directory with `sandbox.auth.gh` off, set `sandbox.auth.gh: true` so `gh` can authenticate inside the sandbox. On Windows hosts that cannot enforce `deniedPaths`, launching from `%USERPROFILE%` with an existing `%APPDATA%\GitHub CLI` directory now fails closed; launch from a project directory instead.
 - **Auto allow-all mode requires experimental mode.** The previous `AUTO_APPROVAL` environment variable approach was removed in favor of `/experimental on` (or `--experimental`) plus `/allow-all auto`.
 - **Ctrl+D no longer queues messages.** It now uses its default terminal behavior; use **Ctrl+Q** or **Ctrl+Enter** to queue a message instead.
 - **The CLI's command-line parser was rewritten** (moving off Commander to a Rust-based grammar). As a result, some error and help wording changed, `copilot login --host` now works correctly, and `--max-autopilot-continues` no longer accepts scientific notation as a value.
