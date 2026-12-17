@@ -59,10 +59,15 @@ const workshopLessonRenames = {
 const workshopRedirects = Object.fromEntries(
   ["", "es-es", "ja-jp", "ko-kr", "pt-br", "zh-cn"].flatMap((locale) => {
     const prefix = `/${locale ? `${locale}/` : ""}learning-hub/copilot-workshops/app/`;
-    return Object.entries(workshopLessonRenames).map(([previous, current]) => [
-      `${prefix}${previous}/`,
-      `${prefix}${current}/`,
-    ]);
+    // Localized First steps pages still use the previous numbering until their translations are synced.
+    const firstStepsPrefix = "/learning-hub/copilot-workshops/first-steps/copilot-app/";
+    return [
+      ...Object.entries(workshopLessonRenames).map(([previous, current]) => [
+        `${prefix}${previous}/`,
+        `${prefix}${current}/`,
+      ]),
+      ...(locale ? [] : [[`${firstStepsPrefix}12-review/`, `${firstStepsPrefix}13-review/`]]),
+    ];
   }),
 );
 
